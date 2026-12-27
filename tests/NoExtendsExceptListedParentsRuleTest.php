@@ -37,6 +37,11 @@ class NoExtendsExceptListedParentsRuleTest extends RuleTestCase
         ]);
     }
 
+    public function test_a_class_extending_a_listed_parent_or_phps_own_exception_and_an_interface_extending_interfaces_are_allowed(): void
+    {
+        $this->analyse([__DIR__ . '/data/allowed.php'], []);
+    }
+
     #[Override]
     public static function getAdditionalConfigFiles(): array
     {

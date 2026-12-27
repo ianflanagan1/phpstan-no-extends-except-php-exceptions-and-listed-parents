@@ -2,3 +2,5 @@ parameters:
     noExtendsExceptListedParents:
         allowedParents:
             - IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\Tests\data\Vendor\Framework\Controller
+            # PHP's class names ignore case, and a name may start with a backslash
+            - \IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\Tests\data\Vendor\Framework\COMMAND
