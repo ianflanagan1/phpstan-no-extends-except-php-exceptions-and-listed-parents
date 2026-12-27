@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\Tests\data\ThisProjectsException;
+namespace IanFlanagan\PhpstanRules\NoExtendsExceptPhpExceptionsAndListedParents\Tests\data\ThisProjectsException;
 
 use RuntimeException;
 

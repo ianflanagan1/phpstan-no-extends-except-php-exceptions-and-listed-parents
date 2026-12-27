@@ -1,5 +1,5 @@
 {
-    "name": "ianflanagan1/phpstan-no-extends-except-listed-parents",
+    "name": "ianflanagan1/phpstan-no-extends-except-php-exceptions-and-listed-parents",
     "description": "PHPStan rule reporting a class that extends a class other than a listed parent or one of PHP's own exceptions",
     "type": "phpstan-extension",
     "license": "MIT",
@@ -19,12 +19,12 @@
     },
     "autoload": {
         "psr-4": {
-            "IanFlanagan\\PhpstanRules\\NoExtendsExceptListedParents\\": "src/"
+            "IanFlanagan\\PhpstanRules\\NoExtendsExceptPhpExceptionsAndListedParents\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "IanFlanagan\\PhpstanRules\\NoExtendsExceptListedParents\\Tests\\": "tests/"
+            "IanFlanagan\\PhpstanRules\\NoExtendsExceptPhpExceptionsAndListedParents\\Tests\\": "tests/"
         },
         "classmap": [
             "tests/data/"

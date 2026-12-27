@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\Tests\data\APackagesClass;
+namespace IanFlanagan\PhpstanRules\NoExtendsExceptPhpExceptionsAndListedParents\Tests\data\APackagesClass;
 
-use IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\Tests\data\Vendor\Framework\HttpException;
-use IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\Tests\data\Vendor\Framework\Model;
+use IanFlanagan\PhpstanRules\NoExtendsExceptPhpExceptionsAndListedParents\Tests\data\Vendor\Framework\HttpException;
+use IanFlanagan\PhpstanRules\NoExtendsExceptPhpExceptionsAndListedParents\Tests\data\Vendor\Framework\Model;
 
 final class Order extends Model
 {

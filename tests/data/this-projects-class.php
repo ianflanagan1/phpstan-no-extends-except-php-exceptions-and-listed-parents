@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\Tests\data\ThisProjectsClass;
+namespace IanFlanagan\PhpstanRules\NoExtendsExceptPhpExceptionsAndListedParents\Tests\data\ThisProjectsClass;
 
 interface Identifiable
 {

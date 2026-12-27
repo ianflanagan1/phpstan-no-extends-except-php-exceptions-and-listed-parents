@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\Tests\data\Allowed;
+namespace IanFlanagan\PhpstanRules\NoExtendsExceptPhpExceptionsAndListedParents\Tests\data\Allowed;
 
 use DomainException;
 use Error;
 use Exception;
-use IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\Tests\data\Vendor\Framework\Command;
-use IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\Tests\data\Vendor\Framework\Controller;
+use IanFlanagan\PhpstanRules\NoExtendsExceptPhpExceptionsAndListedParents\Tests\data\Vendor\Framework\Command;
+use IanFlanagan\PhpstanRules\NoExtendsExceptPhpExceptionsAndListedParents\Tests\data\Vendor\Framework\Controller;
 use JsonException;
 
 final class OrderController extends Controller

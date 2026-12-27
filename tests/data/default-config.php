@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\Tests\data\DefaultConfig;
+namespace IanFlanagan\PhpstanRules\NoExtendsExceptPhpExceptionsAndListedParents\Tests\data\DefaultConfig;
 
-use IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\Tests\data\Vendor\Framework\Controller;
+use IanFlanagan\PhpstanRules\NoExtendsExceptPhpExceptionsAndListedParents\Tests\data\Vendor\Framework\Controller;
 use InvalidArgumentException;
 
 final class OrderController extends Controller

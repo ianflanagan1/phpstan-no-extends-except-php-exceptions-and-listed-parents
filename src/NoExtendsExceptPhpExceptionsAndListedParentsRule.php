@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoExtendsExceptListedParents;
+namespace IanFlanagan\PhpstanRules\NoExtendsExceptPhpExceptionsAndListedParents;
 
 use Exception;
 use Override;
@@ -23,7 +23,7 @@ use Throwable;
  *
  * @implements Rule<InClassNode>
  */
-final readonly class NoExtendsExceptListedParentsRule implements Rule
+final readonly class NoExtendsExceptPhpExceptionsAndListedParentsRule implements Rule
 {
     /**
      * @var list<string> lower case, with no leading backslash

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\Tests;
+namespace IanFlanagan\PhpstanRules\NoExtendsExceptPhpExceptionsAndListedParents\Tests;
 
-use IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\NoExtendsExceptListedParentsRule;
+use IanFlanagan\PhpstanRules\NoExtendsExceptPhpExceptionsAndListedParents\NoExtendsExceptPhpExceptionsAndListedParentsRule;
 use Override;
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;
@@ -12,9 +12,9 @@ use PHPStan\Testing\RuleTestCase;
 /**
  * The rule as rules.neon builds it, with allowedParents set by allowed-parents.neon
  *
- * @extends RuleTestCase<NoExtendsExceptListedParentsRule>
+ * @extends RuleTestCase<NoExtendsExceptPhpExceptionsAndListedParentsRule>
  */
-class NoExtendsExceptListedParentsRuleTest extends RuleTestCase
+class NoExtendsExceptPhpExceptionsAndListedParentsRuleTest extends RuleTestCase
 {
     public function test_a_class_extending_this_projects_class_is_reported_with_the_interfaces_to_implement_instead(): void
     {
@@ -22,7 +22,7 @@ class NoExtendsExceptListedParentsRuleTest extends RuleTestCase
             [
                 '`Order` extends `Entity`, so it takes `Entity`\'s code by inheritance.',
                 15,
-                'Take what `Entity` shares as a collaborator in the constructor, and implement `IanFlanagan\\PhpstanRules\\NoExtendsExceptListedParents\\Tests\\data\\ThisProjectsClass\\Identifiable` for the type, as `Entity` does.',
+                'Take what `Entity` shares as a collaborator in the constructor, and implement `IanFlanagan\\PhpstanRules\\NoExtendsExceptPhpExceptionsAndListedParents\\Tests\\data\\ThisProjectsClass\\Identifiable` for the type, as `Entity` does.',
             ],
             [
                 '`Report` extends `Base`, so it takes `Base`\'s code by inheritance.',
@@ -54,12 +54,12 @@ class NoExtendsExceptListedParentsRuleTest extends RuleTestCase
             [
                 '`Order` extends `Model`, so it takes `Model`\'s code by inheritance.',
                 10,
-                'If `Model` is a framework\'s base class that must be extended, list `IanFlanagan\\PhpstanRules\\NoExtendsExceptListedParents\\Tests\\data\\Vendor\\Framework\\Model` in the rule\'s `allowedParents`. Otherwise take what `Model` shares as a collaborator in the constructor, and implement an interface for the type.',
+                'If `Model` is a framework\'s base class that must be extended, list `IanFlanagan\\PhpstanRules\\NoExtendsExceptPhpExceptionsAndListedParents\\Tests\\data\\Vendor\\Framework\\Model` in the rule\'s `allowedParents`. Otherwise take what `Model` shares as a collaborator in the constructor, and implement an interface for the type.',
             ],
             [
                 '`NotFound` extends `HttpException`, so it takes `HttpException`\'s code by inheritance.',
                 14,
-                'Extend one of PHP\'s own exceptions directly, such as `RuntimeException`, which `HttpException` extends. If a package handles `HttpException` itself, list `IanFlanagan\\PhpstanRules\\NoExtendsExceptListedParents\\Tests\\data\\Vendor\\Framework\\HttpException` in the rule\'s `allowedParents`.',
+                'Extend one of PHP\'s own exceptions directly, such as `RuntimeException`, which `HttpException` extends. If a package handles `HttpException` itself, list `IanFlanagan\\PhpstanRules\\NoExtendsExceptPhpExceptionsAndListedParents\\Tests\\data\\Vendor\\Framework\\HttpException` in the rule\'s `allowedParents`.',
             ],
         ]);
     }
@@ -86,7 +86,7 @@ class NoExtendsExceptListedParentsRuleTest extends RuleTestCase
             [
                 '`Order` extends `Missing`, so it takes `Missing`\'s code by inheritance.',
                 7,
-                'PHPStan finds no class `IanFlanagan\\PhpstanRules\\NoExtendsExceptListedParents\\Tests\\data\\UnknownClass\\Missing`. Take what it shares as a collaborator in the constructor, and implement an interface for the type. If it is a framework\'s base class that must be extended, list it in the rule\'s `allowedParents`.',
+                'PHPStan finds no class `IanFlanagan\\PhpstanRules\\NoExtendsExceptPhpExceptionsAndListedParents\\Tests\\data\\UnknownClass\\Missing`. Take what it shares as a collaborator in the constructor, and implement an interface for the type. If it is a framework\'s base class that must be extended, list it in the rule\'s `allowedParents`.',
             ],
         ]);
     }
@@ -105,6 +105,6 @@ class NoExtendsExceptListedParentsRuleTest extends RuleTestCase
     #[Override]
     protected function getRule(): Rule
     {
-        return self::getContainer()->getByType(NoExtendsExceptListedParentsRule::class);
+        return self::getContainer()->getByType(NoExtendsExceptPhpExceptionsAndListedParentsRule::class);
     }
 }

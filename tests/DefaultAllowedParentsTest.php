@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\Tests;
+namespace IanFlanagan\PhpstanRules\NoExtendsExceptPhpExceptionsAndListedParents\Tests;
 
-use IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\NoExtendsExceptListedParentsRule;
+use IanFlanagan\PhpstanRules\NoExtendsExceptPhpExceptionsAndListedParents\NoExtendsExceptPhpExceptionsAndListedParentsRule;
 use Override;
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;
@@ -12,7 +12,7 @@ use PHPStan\Testing\RuleTestCase;
 /**
  * The rule as rules.neon builds it, with no allowedParents set
  *
- * @extends RuleTestCase<NoExtendsExceptListedParentsRule>
+ * @extends RuleTestCase<NoExtendsExceptPhpExceptionsAndListedParentsRule>
  */
 class DefaultAllowedParentsTest extends RuleTestCase
 {
@@ -22,7 +22,7 @@ class DefaultAllowedParentsTest extends RuleTestCase
             [
                 '`OrderController` extends `Controller`, so it takes `Controller`\'s code by inheritance.',
                 10,
-                'If `Controller` is a framework\'s base class that must be extended, list `IanFlanagan\\PhpstanRules\\NoExtendsExceptListedParents\\Tests\\data\\Vendor\\Framework\\Controller` in the rule\'s `allowedParents`. Otherwise take what `Controller` shares as a collaborator in the constructor, and implement an interface for the type.',
+                'If `Controller` is a framework\'s base class that must be extended, list `IanFlanagan\\PhpstanRules\\NoExtendsExceptPhpExceptionsAndListedParents\\Tests\\data\\Vendor\\Framework\\Controller` in the rule\'s `allowedParents`. Otherwise take what `Controller` shares as a collaborator in the constructor, and implement an interface for the type.',
             ],
         ]);
     }
@@ -36,6 +36,6 @@ class DefaultAllowedParentsTest extends RuleTestCase
     #[Override]
     protected function getRule(): Rule
     {
-        return self::getContainer()->getByType(NoExtendsExceptListedParentsRule::class);
+        return self::getContainer()->getByType(NoExtendsExceptPhpExceptionsAndListedParentsRule::class);
     }
 }

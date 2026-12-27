@@ -1,18 +1,18 @@
-# phpstan-no-extends-except-listed-parents
+# phpstan-no-extends-except-php-exceptions-and-listed-parents
 
 A PHPStan rule that reports a class, named or anonymous, that extends another class, unless the parent is one its `allowedParents` parameter lists or one of PHP's own exceptions. Inheritance shares a parent's code with every subclass, which a collaborator passed to the constructor shares without tying the two classes' code together.
 
 ## Installation
 
 ```sh
-composer require --dev ianflanagan1/phpstan-no-extends-except-listed-parents
+composer require --dev ianflanagan1/phpstan-no-extends-except-php-exceptions-and-listed-parents
 ```
 
 With [phpstan/extension-installer](https://github.com/phpstan/extension-installer) the rule is enabled automatically. Otherwise, include it in your `phpstan.neon`:
 
 ```neon
 includes:
-    - vendor/ianflanagan1/phpstan-no-extends-except-listed-parents/rules.neon
+    - vendor/ianflanagan1/phpstan-no-extends-except-php-exceptions-and-listed-parents/rules.neon
 ```
 
 Requires PHP 8.3+ and PHPStan 2.1+.
@@ -23,7 +23,7 @@ Requires PHP 8.3+ and PHPStan 2.1+.
 
 ```neon
 parameters:
-    noExtendsExceptListedParents:
+    noExtendsExceptPhpExceptionsAndListedParents:
         allowedParents:
             - PHPStan\Testing\RuleTestCase
 ```

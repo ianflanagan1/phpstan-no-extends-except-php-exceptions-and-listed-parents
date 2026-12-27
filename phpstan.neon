@@ -10,7 +10,7 @@ parameters:
     excludePaths:
         # Fixtures for the rule tests, which break the rules on purpose
         - tests/data
-    noExtendsExceptListedParents:
+    noExtendsExceptPhpExceptionsAndListedParents:
         allowedParents:
             # PHPStan's base class for rule tests, which a test must extend
             - PHPStan\Testing\RuleTestCase
