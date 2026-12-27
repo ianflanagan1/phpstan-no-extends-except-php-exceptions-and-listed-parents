@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace IanFlanagan\PhpstanRules\NoExtendsExceptListedParents;
 
+use Exception;
 use Override;
 use PhpParser\Node;
 use PhpParser\Node\Name;
@@ -69,7 +70,7 @@ final readonly class NoExtendsExceptListedParentsRule implements Rule
             ))
                 ->identifier('class.extends')
                 ->line($class->extends->getStartLine())
-                ->tip(self::tip($parentName, $parent))
+                ->tip(self::tip($class->extends, $parentName, $parent))
                 ->build(),
         ];
     }
@@ -80,20 +81,80 @@ final readonly class NoExtendsExceptListedParentsRule implements Rule
             || ($parent !== null && $parent->isBuiltin() && $parent->implementsInterface(Throwable::class));
     }
 
-    private static function tip(string $parentName, ?ClassReflection $parent): string
+    /**
+     * The fix, by whose class the parent is: this project's, a package's (under vendor/) or PHP's
+     */
+    private static function tip(Name $extends, string $parentName, ?ClassReflection $parent): string
     {
-        $interfaces = $parent === null ? [] : array_map(
+        if ($parent === null) {
+            return sprintf(
+                'PHPStan finds no class `%s`. Take what it shares as a collaborator in the constructor, and implement an interface for the type. If it is a framework\'s base class that must be extended, list it in the rule\'s `allowedParents`.',
+                $extends->toString(),
+            );
+        }
+
+        if ($parent->isBuiltin()) {
+            return sprintf(
+                'Hold the `%s` in a property, set in the constructor, and declare only the methods callers need, each calling it.',
+                $parentName,
+            );
+        }
+
+        $isPackages = str_contains(str_replace('\\', '/', $parent->getFileName() ?? ''), '/vendor/');
+
+        if ($parent->implementsInterface(Throwable::class)) {
+            $exception = sprintf(
+                'Extend one of PHP\'s own exceptions directly, such as `%s`, which `%s` extends.',
+                self::builtinAncestor($parent),
+                $parentName,
+            );
+
+            return $isPackages
+                ? sprintf('%s If a package handles `%s` itself, list `%s` in the rule\'s `allowedParents`.', $exception, $parentName, $parent->getName())
+                : $exception;
+        }
+
+        $collaborator = sprintf(
+            'take what `%s` shares as a collaborator in the constructor, and %s.',
+            $parentName,
+            self::implement($parentName, $parent),
+        );
+
+        return $isPackages
+            ? sprintf(
+                'If `%s` is a framework\'s base class that must be extended, list `%s` in the rule\'s `allowedParents`. Otherwise %s',
+                $parentName,
+                $parent->getName(),
+                $collaborator,
+            )
+            : ucfirst($collaborator);
+    }
+
+    private static function implement(string $parentName, ClassReflection $parent): string
+    {
+        $interfaces = array_map(
             static fn (ClassReflection $interface): string => sprintf('`%s`', $interface->getName()),
             array_values($parent->getInterfaces()),
         );
 
-        return sprintf(
-            'Take what `%s` shares as a collaborator in the constructor, and %s.',
-            $parentName,
-            $interfaces === []
-                ? 'implement an interface for the type'
-                : sprintf('implement %s for the type, as `%s` does', self::andList($interfaces), $parentName),
-        );
+        return $interfaces === []
+            ? 'implement an interface for the type'
+            : sprintf('implement %s for the type, as `%s` does', self::andList($interfaces), $parentName);
+    }
+
+    /**
+     * The nearest of PHP's own classes that the exception extends; every exception class extends
+     * Exception or Error, since a class can't implement Throwable otherwise
+     */
+    private static function builtinAncestor(ClassReflection $exception): string
+    {
+        foreach ($exception->getParents() as $ancestor) {
+            if ($ancestor->isBuiltin()) {
+                return $ancestor->getName();
+            }
+        }
+
+        return Exception::class;
     }
 
     /**
