@@ -1,0 +1,18 @@
+parameters:
+    noExtendsExceptListedParents:
+        # The classes a class may extend besides PHP's own exceptions, such as a framework's
+        # base class that must be extended
+        allowedParents: []
+
+parametersSchema:
+    noExtendsExceptListedParents: structure([
+        allowedParents: listOf(string())
+    ])
+
+services:
+    -
+        class: IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\NoExtendsExceptListedParentsRule
+        arguments:
+            allowedParents: %noExtendsExceptListedParents.allowedParents%
+        tags:
+            - phpstan.rules.rule

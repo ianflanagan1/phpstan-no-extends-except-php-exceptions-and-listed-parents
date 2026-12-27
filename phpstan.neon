@@ -1,0 +1,16 @@
+includes:
+    - rules.neon
+
+parameters:
+    level: 9
+    checkMissingOverrideMethodAttribute: true
+    paths:
+        - src
+        - tests
+    excludePaths:
+        # Fixtures for the rule tests, which break the rules on purpose
+        - tests/data
+    noExtendsExceptListedParents:
+        allowedParents:
+            # PHPStan's base class for rule tests, which a test must extend
+            - PHPStan\Testing\RuleTestCase

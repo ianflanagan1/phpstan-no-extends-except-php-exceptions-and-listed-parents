@@ -1,0 +1,4 @@
+parameters:
+    noExtendsExceptListedParents:
+        allowedParents:
+            - IanFlanagan\PhpstanRules\NoExtendsExceptListedParents\Tests\data\Vendor\Framework\Controller
